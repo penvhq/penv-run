@@ -1,0 +1,25 @@
+# Opened by Penv Cloud Connect. Proves this repository can authenticate. It reads no
+# secrets and writes nothing. It is safe to keep once merged; delete it any time.
+#
+# A reusable workflow is pinned to a full commit SHA. A tag can be moved by its
+# owner after you adopt it, which is how a widely-used action was turned malicious for 23,000+
+# repositories in a single afternoon. Repinning is a deliberate act, and that is the point.
+name: Penv Cloud connect
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  # Required here, on the CALLER. It does not inherit into a reusable workflow owned by another
+  # organisation, and without it no OIDC token is minted at all.
+  id-token: write
+  contents: read
+
+jobs:
+  connect:
+    uses: penvhq/penv-connect/.github/workflows/connect.yml@ef5d48cb74b2bd66167778b8144260951f7121a9 # ef5d48c
+    with:
+      audience: cbe71749-4a59-443a-90fa-caa1deb3a206
+      api-origin: https://penv.cloud
